@@ -32,3 +32,17 @@ You will probably find some code similar to this:
 	osgView->setCameraManipulator(tb);
 ```
 Take a look to the fourth parameter of the setHomePosition. It must be false to set a manual home position.
+
+### Linking problem for old components with newest Robocomp framework
+Recently the cmake files of Robocomp have been modified to add compatibility of ice with c++11 and older versions of c++.
+If you have your own components and want to run these with the current Robocomp framework, but your are getting linking errors like *undefined reference to* and references to ICE libraries methods or definitions, you probably have to check and edit src/CMakeList.txt adding to the TARGET_LINK_LIBRARIES the ${Ice_LIBRARIES} variable, so the resulting line would look something like:
+```
+TARGET_LINK_LIBRARIES( AprilTagsComp ${QT_LIBRARIES} ${LIBS} ${STATIC_LIBS} ${SPECIFIC_LIBS} ${Ice_LIBRARIES})
+```
+After editing this file try to run
+```
+make clean
+rm CMakeCache.txt 
+cmake .
+make
+```

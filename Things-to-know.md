@@ -46,3 +46,8 @@ rm CMakeCache.txt
 cmake .
 make
 ```
+
+### Limit in Ice buffers default size to transmit large packets
+If you experiment problems with moving large data chunks among components, include the directive bellow with an appropiate size in the etc/config file of both, the sending and receiving components. If you are using publish/subscribe through STORM, include this line also in /opt/robocomp/etc/rcnode.conf and restart STORM by killiing the rcnode script and restarting it.
+
+Ice.MessageSizeMax=2000000

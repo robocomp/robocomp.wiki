@@ -1,3 +1,31 @@
+### Couldn't load <SomeComponent.ice> interface
+Recently it has been decided to no longer store .ice files in the robocomp repository. These files can be dynamically generated with robocompdsl. 
+Now each component generates the .ice files it needs according to the .idsl interfaces it depends on.
+This means that previously generated components are unlikely to find the .ice they need now. To fix this there are two options:
+1. **The not so easy one, but definitive (recommended if you know the component)**:  
+The most suitable is to regenerate the component. The best is to make a copy of the component's directory and then use it:
+    ```
+    robocomodsl namecdsl.cdsl .
+    ```
+    or if you have meld installed
+    ```
+    robocomodsl -d meld namecdsl.cdsl .
+    ```
+    This will regenerate the component and the files that get the .ice generated automatically when doing cmake and make.  
+    If you use _-d meld_, you will be shown the differences between the old files and the new ones. Normally you can leave the old version in all of them, except in specificworker that requires you to check the new version and adapt your old version by introducing the necessary changes from the .new file that has just been generated.  
+
+2. **The quick but not definitive one (recommended if it's just a component you are using)**:  
+In the component that is giving problem with an interface you can do the following: check that .ice is the one that is missing, it will appear in the error message that you arrived here. Suppose your component is not finding _CameraSimple.ice_ Check that you have the corresponding .idsl file in 
+`~/robocomp/interfaces/IDSLs/CameraSimple.idsl`
+If so, from the directory of the component that is failing, you can execute:
+    ```
+    robocompdsl ~/robocomp/interfaces/IDSLs/CameraSimple.idsl ~/robocomp/interfaces/
+    ```
+    With this command, you will generate the missing .ice. You can try to run your component to see if any other .ice is needed and generate it following the same process. Remember not to upload the generated .ice to the repository.
+
+
+
+
 ### Issues when mixing Qt4 and Qt5
 This is the error you find when RoboComp has been compiled with Qt4 and you start a component compiled with Qt5:
 realloc(): invalid pointer

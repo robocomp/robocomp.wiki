@@ -11,7 +11,7 @@ The most suitable is to regenerate the component. The best is to make a copy of 
     ```
     robocomodsl -d meld namecdsl.cdsl .
     ```
-    This will regenerate the component and the files that get the .ice generated automatically when doing cmake and make.  
+    This will regenerate the component and the files that get the .ice generated automatically when executing cmake and make.  
     If you use _-d meld_, you will be shown the differences between the old files and the new ones. Normally you can leave the old version in all of them, except in specificworker that requires you to check the new version and adapt your old version by introducing the necessary changes from the .new file that has just been generated.  
 
 2. **The quick but not definitive one (recommended if it's just a component you are using)**:  
